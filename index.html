@@ -2,171 +2,94 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f4f7ff">
-<title>ClassPulse — Tuition centre, in control</title>
+<meta name="theme-color" content="#f7f8fc">
+<title>Learning Platform — Student Workspace</title>
 <style>
-:root{--bg:#f4f7ff;--surface:#fff;--ink:#17213b;--muted:#77829a;--line:#e7ebf3;--blue:#435cf5;--blue-soft:#edf0ff;--green:#16845b;--green-soft:#e8f7f0;--red:#c34c4c;--red-soft:#fff0ef;--amber:#a66b12;--amber-soft:#fff6e5;--shadow:0 9px 28px #23345b0c}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}
-.shell{max-width:1480px;min-height:100vh;margin:auto;display:grid;grid-template-columns:244px 1fr}aside{background:#fff;border-right:1px solid var(--line);padding:25px 17px;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:11px;padding:0 8px;font-weight:850;font-size:19px;letter-spacing:-.7px}.logo{width:38px;height:38px;border-radius:13px;background:linear-gradient(145deg,#6175ff,#394ce1);color:white;display:grid;place-items:center;font-size:20px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.2px;font-weight:550}.nav-label{margin:32px 10px 9px;color:#a0a9ba;font-size:10px;font-weight:850;letter-spacing:1.4px}.nav button{display:block;width:100%;border:0;background:transparent;text-align:left;color:#66728b;padding:11px 12px;border-radius:10px;margin:3px 0;font-size:12px}.nav button.active{background:var(--blue-soft);color:var(--blue);font-weight:800}.nav button span{display:inline-block;width:27px;font-size:15px}.side-note{margin-top:auto;padding:13px;border:1px solid var(--line);border-radius:13px;color:var(--muted);font-size:10px}.side-note b{display:block;color:var(--ink);font-size:11px;margin-bottom:4px}
-main{padding:29px clamp(16px,3.8vw,52px);min-width:0}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:22px}.eyebrow{font-size:10px;color:var(--blue);font-weight:850;letter-spacing:1.5px}.top h1{font-size:28px;letter-spacing:-1.1px;margin:4px 0}.top p{margin:0;color:var(--muted);font-size:12px}.actions{display:flex;gap:8px;align-items:center}.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:10px 13px;font-size:11px;font-weight:800}.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}.btn.soft{background:var(--blue-soft);border-color:var(--blue-soft);color:var(--blue)}.btn:hover{filter:brightness(.98)}.demo{background:#fff8e8;border:1px solid #f1dfb7;color:#805817;padding:9px 12px;border-radius:9px;font-size:10px;margin-bottom:17px}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow)}.stat-head{display:flex;justify-content:space-between;color:var(--muted);font-size:10px}.stat-icon{width:29px;height:29px;display:grid;place-items:center;background:#f0f3ff;border-radius:9px;color:var(--blue);font-size:14px}.stat strong{display:block;font-size:24px;letter-spacing:-.8px;margin:8px 0 1px}.stat small{color:var(--muted);font-size:10px}
-.panel{background:#fff;border:1px solid var(--line);border-radius:14px;margin-top:18px;box-shadow:var(--shadow);overflow:hidden}.panel-head{padding:17px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line)}.panel-head h2{font-size:14px;margin:0}.panel-head p{margin:3px 0 0;color:var(--muted);font-size:10px}.tools{display:flex;gap:8px}.tools input,.tools select,.field input,.field select,.field textarea{border:1px solid var(--line);border-radius:8px;padding:9px 10px;background:#fff;color:var(--ink);font-size:11px}.tools input{width:205px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:660px}th{text-align:left;color:#8a94a7;font-size:9px;letter-spacing:.7px;font-weight:850;padding:12px 17px;background:#fbfcff}td{padding:13px 17px;border-top:1px solid #f0f2f7;font-size:11px}td b{font-size:11px}.person{display:flex;align-items:center;gap:9px}.avatar{width:30px;height:30px;border-radius:10px;background:#edf0ff;color:#435cf5;display:grid;place-items:center;font-size:10px;font-weight:850}.sub{display:block;color:var(--muted);font-size:9px}.pill{display:inline-block;border-radius:20px;padding:4px 8px;font-size:9px;font-weight:850}.pill.present,.pill.paid,.pill.good{background:var(--green-soft);color:var(--green)}.pill.absent,.pill.overdue,.pill.low{background:var(--red-soft);color:var(--red)}.pill.late,.pill.pending{background:var(--amber-soft);color:var(--amber)}.row-actions{display:flex;gap:5px;flex-wrap:wrap}.mini{border:1px solid var(--line);background:#fff;border-radius:7px;padding:5px 7px;font-size:9px;color:#526079}.mini.green{color:var(--green);border-color:#ccebdc}.mini.blue{color:var(--blue);border-color:#d8defe}.empty{padding:30px;text-align:center;color:var(--muted)}
-.lower{display:grid;grid-template-columns:1.15fr .85fr;gap:15px}.lower .panel{margin-top:15px}.activity{padding:13px 17px;display:flex;gap:10px;align-items:flex-start;border-top:1px solid #f0f2f7}.dot{width:8px;height:8px;border-radius:50%;background:var(--blue);margin-top:5px;flex:none}.activity b{font-size:10px}.activity p{font-size:9px;color:var(--muted);margin:2px 0}.quick{padding:15px}.quick p{font-size:10px;color:var(--muted);margin:0 0 12px}.quick button{width:100%;text-align:left;margin:4px 0}.foot{text-align:center;color:#a0a9ba;font-size:9px;padding:22px}.section-note{padding:12px 17px;color:var(--muted);font-size:10px;border-bottom:1px solid var(--line);background:#fcfdff}
-.modal-back{display:none;position:fixed;inset:0;background:#10182c80;z-index:5;place-items:center;padding:15px}.modal-back.show{display:grid}.modal{width:min(460px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:16px;padding:21px;box-shadow:0 20px 70px #0003}.modal h2{font-size:17px;margin:0}.modal>p{font-size:10px;color:var(--muted);margin:5px 0 15px}.field{display:grid;gap:5px;margin:10px 0}.field label{font-size:9px;font-weight:850;color:#68748b;letter-spacing:.4px}.field input,.field select,.field textarea{font-size:11px;width:100%;padding:10px}.field textarea{min-height:85px;resize:vertical}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#17213b;color:white;padding:10px 15px;border-radius:9px;font-size:10px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:8}.toast.show{opacity:1}
-@media(max-width:1000px){.shell{grid-template-columns:195px 1fr}.stats{grid-template-columns:repeat(2,1fr)}.lower{grid-template-columns:1fr}}
-@media(max-width:650px){.shell{display:block}aside{padding:12px 14px;border-right:0;border-bottom:1px solid var(--line)}.brand{font-size:17px}.nav-label,.side-note{display:none}.nav{display:flex;gap:4px;overflow:auto;margin-top:10px}.nav button{white-space:nowrap;width:auto;padding:8px 10px;font-size:10px}.nav button span{width:auto;margin-right:4px}main{padding:18px 13px}.top{align-items:flex-start}.top h1{font-size:23px}.actions .btn:first-child{display:none}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:20px}.panel-head{align-items:flex-start;flex-direction:column}.tools{width:100%}.tools input{flex:1;width:50%}.demo{font-size:9px}}
-
-/* ClassPulse visual refresh */
-:root{--bg:#f6f7fb;--surface:#fff;--ink:#172033;--muted:#7b8498;--line:#e9ecf3;--blue:#5145e5;--blue-soft:#f0efff;--green:#16845b;--shadow:0 12px 34px rgba(25,35,75,.055)}
-body{background:radial-gradient(ellipse at 82% -10%,#e8eaff 0,transparent 34%),var(--bg);letter-spacing:-.08px}
-.shell{max-width:1600px;grid-template-columns:258px 1fr}
-aside{background:rgba(255,255,255,.92);backdrop-filter:blur(16px);padding:30px 19px;box-shadow:8px 0 30px rgba(25,35,75,.025)}
-.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#786cff,#4034c9);box-shadow:0 7px 16px #5145e533}
-.brand{font-size:20px;letter-spacing:-.9px}
-.nav-label{margin-top:38px}
-.nav button{padding:12px 13px;border-radius:12px;transition:background .18s,color .18s,transform .18s}
-.nav button:hover{background:#f6f6fc;color:var(--blue);transform:translateX(2px)}
-.nav button.active{background:linear-gradient(100deg,#efeeff,#f7f6ff);color:var(--blue);box-shadow:inset 3px 0 #5145e5}
-main{padding:34px clamp(18px,4vw,64px)}
-.top{margin-bottom:25px}
-.top h1{font-size:31px;letter-spacing:-1.45px;font-weight:800}
-.top p{font-size:13px}
-.btn{padding:10px 15px;border-radius:11px;transition:transform .16s,box-shadow .16s,background .16s}
-.btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(25,35,75,.08)}
-.btn.primary{background:linear-gradient(135deg,#6257f2,#4538d5);box-shadow:0 6px 14px #5145e526}
-.btn.soft{background:#f1f0ff}
-.demo{border:1px solid #eee2c5;background:linear-gradient(100deg,#fff9eb,#fffdf7);border-radius:12px;padding:11px 14px}
-.stats{gap:15px}
-.stat{position:relative;border:1px solid #eaedf5;border-radius:17px;padding:19px;box-shadow:0 8px 25px rgba(25,35,75,.035);transition:transform .18s,box-shadow .18s}
-.stat:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(25,35,75,.08)}
-.stat-head{font-weight:650;font-size:11px;color:#69748b}
-.stat-icon{width:34px;height:34px;border-radius:11px;background:#f1f0ff;color:#5145e5}
-.stat strong{font-size:27px;margin:12px 0 2px;letter-spacing:-1.1px}
-.stat small{font-size:10px}
-.panel{border-radius:17px;border-color:#eaedf5;box-shadow:0 9px 28px rgba(25,35,75,.035)}
-.panel-head{padding:19px 20px}
-.panel-head h2{font-size:15px;letter-spacing:-.25px}
-.panel-head p{font-size:11px}
-th{background:#fafaff;color:#8b91a5;padding:14px 18px}
-td{padding:15px 18px}
-tbody tr{transition:background .15s}
-tbody tr:hover{background:#fbfbff}
-.avatar{width:34px;height:34px;border-radius:12px;background:linear-gradient(145deg,#f0efff,#e8e7ff);color:#5145e5}
-.pill{padding:5px 9px}
-.mini{padding:6px 9px;border-radius:8px;transition:background .15s,border-color .15s}
-.mini:hover{background:#f6f6ff;border-color:#d8d6ff}
-.lower{gap:16px}
-.quick{padding:18px}
-.quick .btn{padding:12px 13px}
-.activity{padding:15px 20px}
-.dot{width:9px;height:9px;background:#7167f2;box-shadow:0 0 0 4px #f0efff}
-.side-note{border-radius:14px;background:#fafaff;line-height:1.55}
-.tools input,.tools select,.field input,.field select,.field textarea{border-radius:10px}
-.tools input:focus,.tools select:focus,.field input:focus,.field select:focus,.field textarea:focus{outline:3px solid #5145e51c;border-color:#9b95f4}
-.modal{border-radius:20px;padding:24px}
-.modal-back{backdrop-filter:blur(5px)}
-.toast{border-radius:12px;box-shadow:0 8px 28px #111a}
-.foot{padding:26px}
-@media(max-width:650px){.shell{display:block}.top h1{font-size:25px}.stats{gap:9px}.stat{padding:14px;border-radius:14px}.stat strong{font-size:22px}.panel{border-radius:14px}main{padding:18px 13px}.nav{padding-bottom:2px}.nav button.active{box-shadow:inset 0 -2px #5145e5}}
-
+:root{--bg:#f7f8fc;--paper:#fff;--ink:#182033;--muted:#7b8498;--line:#e9ecf3;--brand:#5b50e8;--brand2:#8178ff;--soft:#f0efff;--green:#16845b;--shadow:0 12px 34px rgba(25,35,75,.055)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}button,input{font:inherit}button{cursor:pointer}
+.app{max-width:1600px;margin:auto;min-height:100vh;display:grid;grid-template-columns:248px 1fr}
+aside{background:#fff;border-right:1px solid var(--line);padding:25px 17px;display:flex;flex-direction:column}
+.brand{display:flex;gap:11px;align-items:center;padding:0 9px;font-weight:850;font-size:19px;letter-spacing:-.7px}.logo{width:40px;height:40px;border-radius:14px;background:linear-gradient(145deg,var(--brand2),#4539d4);color:#fff;display:grid;place-items:center;font-size:20px;box-shadow:0 7px 16px #5145e533}.brand small{display:block;font-size:10px;color:var(--muted);font-weight:550;letter-spacing:.1px}
+.nav-label{margin:31px 10px 9px;color:#a0a7b7;font-size:10px;font-weight:850;letter-spacing:1.3px}.nav button{width:100%;display:flex;gap:12px;align-items:center;border:0;background:transparent;color:#66718a;padding:11px 13px;border-radius:11px;text-align:left;margin:3px 0;font-size:12px}.nav button .ico{width:20px;font-size:16px;text-align:center}.nav button.active{background:var(--soft);color:var(--brand);font-weight:800;box-shadow:inset 3px 0 var(--brand)}.side-bottom{margin-top:auto;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fbfbff}.side-bottom b{font-size:11px}.side-bottom p{font-size:10px;color:var(--muted);margin:4px 0 0}
+main{min-width:0;padding:29px clamp(17px,4vw,55px)}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:24px}.welcome .eyebrow{font-size:10px;color:var(--brand);font-weight:850;letter-spacing:1.4px}.welcome h1{font-size:28px;letter-spacing:-1.1px;margin:4px 0}.welcome p{color:var(--muted);font-size:12px;margin:0}.top-right{display:flex;align-items:center;gap:10px}.iconbtn{width:38px;height:38px;border:1px solid var(--line);border-radius:12px;background:#fff;color:#66718a}.profile{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#eae8ff;color:var(--brand);font-weight:850;font-size:12px}
+.hero{position:relative;overflow:hidden;border-radius:19px;padding:25px 27px;color:#fff;background:linear-gradient(112deg,#4338c9,#7168f5 70%,#918aff);display:flex;justify-content:space-between;align-items:center;gap:18px;box-shadow:0 13px 30px #5145e526}.hero:after{content:"";position:absolute;width:240px;height:240px;border:1px solid #ffffff26;border-radius:50%;right:9%;top:-130px;box-shadow:0 0 0 27px #ffffff0c,0 0 0 55px #ffffff09}.hero-copy{position:relative;z-index:1;max-width:560px}.hero .tag{font-size:9px;letter-spacing:1.5px;font-weight:850;opacity:.8}.hero h2{font-size:23px;letter-spacing:-.7px;margin:8px 0 5px}.hero p{font-size:11px;opacity:.85;margin:0 0 16px}.hero button{border:0;border-radius:9px;padding:10px 14px;background:#fff;color:#493ed0;font-size:10px;font-weight:850}.hero-art{position:relative;z-index:1;width:100px;height:100px;border-radius:28px;background:#ffffff1c;border:1px solid #ffffff40;display:grid;place-items:center;font-size:46px;transform:rotate(7deg);margin-right:30px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:24px 0 12px}.section-head h2{font-size:15px;margin:0;letter-spacing:-.3px}.textbtn{border:0;background:none;color:var(--brand);font-size:10px;font-weight:800}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:15px}.stat{background:#fff;border:1px solid var(--line);border-radius:15px;padding:15px;display:flex;gap:12px;align-items:center}.stat-ico{width:36px;height:36px;border-radius:12px;background:var(--soft);display:grid;place-items:center;color:var(--brand);font-size:17px}.stat strong{display:block;font-size:18px;letter-spacing:-.5px}.stat small{font-size:10px;color:var(--muted)}
+.courses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.course{background:#fff;border:1px solid var(--line);border-radius:15px;padding:14px;transition:.18s}.course:hover{transform:translateY(-3px);box-shadow:var(--shadow)}.course-top{display:flex;justify-content:space-between;align-items:center}.subject-icon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:18px}.math{background:#eef0ff}.science{background:#e8f7f0}.english{background:#fff3e6}.badge{font-size:9px;color:var(--green);background:#e9f8f1;border-radius:20px;padding:4px 8px;font-weight:800}.course h3{font-size:13px;margin:13px 0 3px}.course p{font-size:10px;color:var(--muted);margin:0}.progress-line{height:6px;border-radius:20px;background:#eef0f5;margin:13px 0 7px;overflow:hidden}.progress-line span{display:block;height:100%;background:linear-gradient(90deg,var(--brand),#9b94ff);border-radius:20px}.course-foot{display:flex;justify-content:space-between;color:var(--muted);font-size:9px}
+.bottom-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.panel{background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden}.panel-head{padding:15px 17px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.panel-head h3{font-size:13px;margin:0}.panel-head span{font-size:9px;color:var(--muted)}.lesson{padding:13px 17px;display:flex;align-items:center;gap:11px;border-bottom:1px solid #f1f2f7}.lesson:last-child{border:0}.play{width:34px;height:34px;border-radius:11px;background:var(--soft);color:var(--brand);display:grid;place-items:center}.lesson-info{flex:1;min-width:0}.lesson-info b{font-size:10px;display:block}.lesson-info small{font-size:9px;color:var(--muted)}.lesson button{border:1px solid var(--line);background:#fff;color:var(--brand);border-radius:8px;padding:7px 10px;font-size:9px;font-weight:800}
+.schedule-item{display:flex;gap:11px;padding:13px 16px;border-bottom:1px solid #f1f2f7}.schedule-item:last-child{border:0}.time{font-size:10px;font-weight:850;color:var(--brand);width:53px;flex:none}.schedule-item b{font-size:10px;display:block}.schedule-item small{font-size:9px;color:var(--muted)}
+.page{display:none}.page.active{display:block}.page-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}.empty-note{padding:25px;text-align:center;color:var(--muted);font-size:11px}
+.search{border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:11px;width:min(250px,45vw)}.list-row{display:flex;align-items:center;gap:12px;padding:14px 4px;border-bottom:1px solid #f1f2f7}.list-row:last-child{border:0}.list-row .grow{flex:1}.list-row b{font-size:11px;display:block}.list-row small{font-size:9px;color:var(--muted)}.pill{font-size:9px;padding:4px 8px;border-radius:20px;background:#f0efff;color:var(--brand);font-weight:800}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);padding:10px 15px;background:#182033;color:#fff;border-radius:10px;font-size:10px;opacity:0;pointer-events:none;transition:.2s;z-index:5}.toast.show{opacity:1}
+@media(max-width:1050px){.courses{grid-template-columns:repeat(2,1fr)}.bottom-grid{grid-template-columns:1fr}}
+@media(max-width:650px){.app{display:block}aside{padding:12px 13px;border:0;border-bottom:1px solid var(--line)}.brand{font-size:17px}.nav-label,.side-bottom{display:none}.nav{display:flex;overflow:auto;gap:3px;margin-top:9px}.nav button{white-space:nowrap;width:auto;padding:8px 10px;font-size:10px}.nav button .ico{width:auto}.nav button.active{box-shadow:inset 0 -2px var(--brand)}main{padding:18px 13px}.welcome h1{font-size:23px}.hero{padding:20px;border-radius:15px}.hero h2{font-size:19px}.hero-art{width:65px;height:65px;font-size:30px;margin-right:0}.stats{gap:7px}.stat{padding:10px;gap:7px}.stat-ico{width:29px;height:29px;font-size:14px}.stat strong{font-size:15px}.stat small{font-size:8px}.courses{grid-template-columns:1fr}.section-head{margin-top:20px}.top{margin-bottom:17px}}
 </style>
 </head>
 <body>
-<div class="shell">
+<div class="app">
 <aside>
- <div class="brand"><div class="logo">✦</div><div>ClassPulse<small>Tuition centre, in control</small></div></div>
- <div class="nav-label">MANAGE</div>
+ <div class="brand"><div class="logo">✦</div><div>StudySpace<small>Student learning hub</small></div></div>
+ <div class="nav-label">LEARN</div>
  <nav class="nav">
-  <button class="active" data-page="overview"><span>▦</span>Overview</button>
-  <button data-page="students"><span>♙</span>Students</button>
-  <button data-page="attendance"><span>✓</span>Attendance</button>
-  <button data-page="fees"><span>₹</span>Fee tracking</button>
-  <button data-page="tests"><span>▤</span>Tests & marks</button>
-  <button data-page="reports"><span>↗</span>Parent reports</button>
+  <button class="active" data-page="home"><span class="ico">⌂</span>Home</button>
+  <button data-page="courses"><span class="ico">▣</span>My courses</button>
+  <button data-page="classes"><span class="ico">◷</span>Live classes</button>
+  <button data-page="tests"><span class="ico">✓</span>Tests & practice</button>
+  <button data-page="schedule"><span class="ico">▦</span>Schedule</button>
  </nav>
- <div class="side-note"><b>Demo workspace</b>Sample student records are fictional. Data is saved only in this browser on this device.</div>
+ <div class="nav-label">ACCOUNT</div>
+ <nav class="nav"><button data-page="profile"><span class="ico">♙</span>My profile</button></nav>
+ <div class="side-bottom"><b>Keep your streak going ✨</b><p>Small, consistent study sessions add up. Pick up where you left off.</p></div>
 </aside>
 <main>
- <header class="top"><div><div class="eyebrow">TUITION CENTRE DASHBOARD</div><h1 id="pageTitle">Good afternoon, teacher</h1><p id="pageSubtitle">A clear view of your students, attendance and fees.</p></div><div class="actions"><button class="btn" id="exportBtn">↓ Export CSV</button><button class="btn primary" id="addBtn">＋ Add student</button></div></header>
- <div class="demo">ⓘ DEMO MODE — Fictional sample records only. No real student, parent, payment or messaging accounts are connected.</div>
- <section class="stats">
-  <article class="stat"><div class="stat-head">Active students <span class="stat-icon">♙</span></div><strong id="studentCount">0</strong><small>Currently enrolled in this demo</small></article>
-  <article class="stat"><div class="stat-head">Present today <span class="stat-icon">✓</span></div><strong id="presentCount">0 / 0</strong><small>Attendance marked for today</small></article>
-  <article class="stat"><div class="stat-head">Fees pending <span class="stat-icon">₹</span></div><strong id="pendingFees">₹0</strong><small>Outstanding monthly fees</small></article>
-  <article class="stat"><div class="stat-head">Average test score <span class="stat-icon">★</span></div><strong id="averageScore">—</strong><small>Across recorded assessments</small></article>
- </section>
- <section class="panel" id="mainPanel">
-  <div class="panel-head"><div><h2 id="tableTitle">Your students</h2><p id="tableDesc">Quick snapshot of each student's progress.</p></div><div class="tools"><input id="search" placeholder="Search student…"><select id="filter"><option value="all">All students</option><option value="fee-due">Fee due</option><option value="fee-paid">Fee paid</option></select></div></div>
-  <div class="table-wrap"><table><thead id="tableHead"></thead><tbody id="tableRows"></tbody></table></div>
- </section>
- <div class="lower">
-  <section class="panel"><div class="panel-head"><div><h2>Recent activity</h2><p>Latest updates in this demo workspace.</p></div></div><div id="activity"></div></section>
-  <section class="panel"><div class="panel-head"><div><h2>Quick actions</h2><p>Common tasks, one click away.</p></div></div><div class="quick"><button class="btn soft" id="attendanceQuick">✓ Mark today's attendance</button><p>Record who is present, absent or late.</p><button class="btn" id="feeQuick">₹ Record a fee payment</button><p>Update a student's monthly fee status.</p><button class="btn" id="reportQuick">↗ Create a parent report</button></div></section>
+<header class="top"><div class="welcome"><div class="eyebrow">YOUR LEARNING SPACE</div><h1 id="greeting">Welcome back, learner</h1><p id="subheading">Your next learning milestone is one lesson away.</p></div><div class="top-right"><button class="iconbtn" id="notice" aria-label="Notifications">♧</button><div class="profile">AR</div></div></header>
+<section class="page active" id="page-home">
+ <div class="hero"><div class="hero-copy"><div class="tag">PICK UP WHERE YOU LEFT OFF</div><h2>Every lesson takes you closer.</h2><p>Continue your learning journey with a focused lesson and a quick practice challenge.</p><button id="continueBtn">Continue learning&nbsp; →</button></div><div class="hero-art">✎</div></div>
+ <div class="stats">
+  <div class="stat"><div class="stat-ico">◷</div><div><strong>4.5 hrs</strong><small>Learning this week</small></div></div>
+  <div class="stat"><div class="stat-ico">✓</div><div><strong>12 lessons</strong><small>Completed this month</small></div></div>
+  <div class="stat"><div class="stat-ico">✧</div><div><strong>3 day streak</strong><small>Keep the momentum</small></div></div>
  </div>
- <div class="foot">ClassPulse · MVP prototype v0.1 · Local demo data only</div>
+ <div class="section-head"><h2>Your courses</h2><button class="textbtn" data-goto="courses">View all courses →</button></div>
+ <div class="courses">
+  <article class="course"><div class="course-top"><div class="subject-icon math">∑</div><span class="badge">In progress</span></div><h3>Mathematics</h3><p>Class 10 · Real Numbers</p><div class="progress-line"><span style="width:68%"></span></div><div class="course-foot"><span>68% complete</span><span>8 of 12 lessons</span></div></article>
+  <article class="course"><div class="course-top"><div class="subject-icon science">⚗</div><span class="badge">In progress</span></div><h3>Science</h3><p>Class 10 · Chemical Reactions</p><div class="progress-line"><span style="width:42%"></span></div><div class="course-foot"><span>42% complete</span><span>5 of 12 lessons</span></div></article>
+  <article class="course"><div class="course-top"><div class="subject-icon english">A</div><span class="badge">In progress</span></div><h3>English</h3><p>Class 10 · First Flight</p><div class="progress-line"><span style="width:25%"></span></div><div class="course-foot"><span>25% complete</span><span>3 of 12 lessons</span></div></article>
+ </div>
+ <div class="section-head"><h2>Your learning plan</h2><button class="textbtn" data-goto="schedule">Full schedule →</button></div>
+ <div class="bottom-grid">
+  <section class="panel"><div class="panel-head"><h3>Continue learning</h3><span>RECENT LESSONS</span></div>
+   <div class="lesson"><div class="play">▶</div><div class="lesson-info"><b>Introduction to Quadratic Equations</b><small>Mathematics · 18 min · Video lesson</small></div><button data-open="lesson">Resume</button></div>
+   <div class="lesson"><div class="play">▶</div><div class="lesson-info"><b>Balancing Chemical Equations</b><small>Science · 22 min · Video lesson</small></div><button data-open="lesson">Resume</button></div>
+   <div class="lesson"><div class="play">▤</div><div class="lesson-info"><b>Reading Comprehension Practice</b><small>English · 10 min · Practice</small></div><button data-open="lesson">Start</button></div>
+  </section>
+  <section class="panel"><div class="panel-head"><h3>Upcoming classes</h3><span>THIS WEEK</span></div>
+   <div class="schedule-item"><div class="time">Today<br>5:00 PM</div><div><b>Mathematics — Quadratic Equations</b><small>Live class · Class 10</small></div></div>
+   <div class="schedule-item"><div class="time">Tomorrow<br>6:00 PM</div><div><b>Science — Acids, Bases & Salts</b><small>Live class · Class 10</small></div></div>
+   <div class="schedule-item"><div class="time">Fri<br>5:30 PM</div><div><b>English — Grammar Workshop</b><small>Live class · Class 10</small></div></div>
+  </section>
+ </div>
+</section>
+<section class="page" id="page-courses"><div class="section-head"><h2>My courses</h2><input class="search" id="courseSearch" placeholder="Search your courses…"></div><div class="courses" id="courseList"></div></section>
+<section class="page" id="page-classes"><div class="section-head"><h2>Live classes</h2><span class="pill">Sample schedule</span></div><div class="page-card"><div class="schedule-item"><div class="time">Today<br>5:00 PM</div><div class="grow"><b>Mathematics — Quadratic Equations</b><small>Class 10 · Teacher-led session</small></div><span class="pill">Upcoming</span></div><div class="schedule-item"><div class="time">Tomorrow<br>6:00 PM</div><div class="grow"><b>Science — Acids, Bases & Salts</b><small>Class 10 · Teacher-led session</small></div><span class="pill">Upcoming</span></div><div class="schedule-item"><div class="time">Friday<br>5:30 PM</div><div class="grow"><b>English — Grammar Workshop</b><small>Class 10 · Teacher-led session</small></div><span class="pill">Upcoming</span></div><p class="empty-note">Live-stream integration will be connected after the teaching team's platform and video provider are confirmed.</p></div></section>
+<section class="page" id="page-tests"><div class="section-head"><h2>Tests & practice</h2><span class="pill">Practice workspace</span></div><div class="page-card"><div class="list-row"><div class="play">∑</div><div class="grow"><b>Real Numbers — Chapter Practice</b><small>Mathematics · 15 questions · Suggested time 20 min</small></div><button class="textbtn" data-open="test">Start practice →</button></div><div class="list-row"><div class="play">⚗</div><div class="grow"><b>Chemical Reactions — Quick Check</b><small>Science · 10 questions · Suggested time 15 min</small></div><button class="textbtn" data-open="test">Start practice →</button></div><div class="list-row"><div class="play">A</div><div class="grow"><b>First Flight — Reading Check</b><small>English · 10 questions · Suggested time 15 min</small></div><button class="textbtn" data-open="test">Start practice →</button></div><p class="empty-note">Question bank, automatic marking and detailed result analytics are planned modules; these sample actions are not connected to a real exam engine.</p></div></section>
+<section class="page" id="page-schedule"><div class="section-head"><h2>My schedule</h2><span class="pill">Weekly overview</span></div><div class="page-card"><div class="schedule-item"><div class="time">Mon<br>5:00 PM</div><div><b>Mathematics — Quadratic Equations</b><small>Class 10 · Live class</small></div></div><div class="schedule-item"><div class="time">Tue<br>6:00 PM</div><div><b>Science — Acids, Bases & Salts</b><small>Class 10 · Live class</small></div></div><div class="schedule-item"><div class="time">Fri<br>5:30 PM</div><div><b>English — Grammar Workshop</b><small>Class 10 · Live class</small></div></div></div></section>
+<section class="page" id="page-profile"><div class="section-head"><h2>My profile</h2></div><div class="page-card"><div class="list-row"><div class="profile">AR</div><div class="grow"><b>Alex R.</b><small>Class 10 · Student demo account</small></div><span class="pill">Demo</span></div><div class="list-row"><div class="grow"><b>Learning preferences</b><small>Board: CBSE · Medium: English</small></div></div><div class="list-row"><div class="grow"><b>Account & privacy</b><small>Authentication, parental consent and account controls will be implemented in the production backend.</small></div></div></div></section>
 </main>
 </div>
-<div class="modal-back" id="modal"><form class="modal" id="modalForm"><h2 id="modalTitle">Add student</h2><p id="modalDesc">Add a fictional student to this demo workspace.</p><div id="modalFields"></div><div class="modal-actions"><button type="button" class="btn" id="cancelBtn">Cancel</button><button class="btn primary" id="saveBtn">Save</button></div></form></div>
 <div class="toast" id="toast"></div>
 <script>
-const seed=[
-{id:1,name:"Aarav Sharma",grade:"Class 10",fee:1800,feePaid:false,attendance:"present",marks:[{test:"Science Unit Test",score:82,max:100}]},
-{id:2,name:"Diya Reddy",grade:"Class 9",fee:1500,feePaid:true,attendance:"present",marks:[{test:"Maths Practice Test",score:91,max:100}]},
-{id:3,name:"Kabir Mehta",grade:"Class 10",fee:1800,feePaid:false,attendance:"absent",marks:[{test:"Science Unit Test",score:68,max:100}]},
-{id:4,name:"Anaya Iyer",grade:"Class 8",fee:1300,feePaid:true,attendance:"late",marks:[{test:"English Assessment",score:87,max:100}]},
-{id:5,name:"Vihaan Rao",grade:"Class 9",fee:1500,feePaid:false,attendance:"present",marks:[{test:"Maths Practice Test",score:74,max:100}]}
-];
-let students;try{students=JSON.parse(localStorage.getItem("classpulse_students"))||seed}catch(e){students=seed}
-let activities=[{title:"Demo workspace ready",detail:"Five fictional students added for testing."},{title:"Fee payment recorded",detail:"Diya Reddy · ₹1,500 marked paid."},{title:"Assessment recorded",detail:"Aarav Sharma · Science Unit Test · 82/100."}];
-let page="overview";
-const $=id=>document.getElementById(id);
-const today=()=>new Date().toISOString().slice(0,10);
-const money=n=>new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:0}).format(n);
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function toast(s){$("toast").textContent=s;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2200)}
-function save(){localStorage.setItem("classpulse_students",JSON.stringify(students))}
-function log(title,detail){activities.unshift({title,detail});activities=activities.slice(0,8)}
-function initials(n){return n.split(/\s+/).map(x=>x[0]).slice(0,2).join("").toUpperCase()}
-function latest(s){return s.marks.length?s.marks[s.marks.length-1]:null}
-function allScores(){return students.flatMap(s=>s.marks.map(m=>m.score/m.max*100))}
-function renderStats(){let present=students.filter(s=>s.attendance==="present"||s.attendance==="late").length;let due=students.filter(s=>!s.feePaid).reduce((a,s)=>a+s.fee,0);let scores=allScores();$("studentCount").textContent=students.length;$("presentCount").textContent=present+" / "+students.length;$("pendingFees").textContent=money(due);$("averageScore").textContent=scores.length?Math.round(scores.reduce((a,b)=>a+b,0)/scores.length)+"%":"—"}
-function renderActivity(){$("activity").innerHTML=activities.slice(0,5).map(a=>'<div class="activity"><span class="dot"></span><div><b>'+esc(a.title)+'</b><p>'+esc(a.detail)+'</p></div></div>').join("")}
-function personCell(s){return '<div class="person"><div class="avatar">'+esc(initials(s.name))+'</div><div><b>'+esc(s.name)+'</b><span class="sub">'+esc(s.grade)+'</span></div></div>'}
-function button(label,action,id,kind){return '<button class="mini '+(kind||"")+'" data-action="'+action+'" data-id="'+id+'">'+label+'</button>'}
-function bindActions(){document.querySelectorAll("[data-action]").forEach(b=>b.onclick=()=>act(b.dataset.action,+b.dataset.id))}
-function renderTable(){
- let q=$("search").value.toLowerCase(),f=$("filter").value,rows=students.filter(s=>(s.name+" "+s.grade).toLowerCase().includes(q)&&(f==="all"||(f==="fee-due"&&!s.feePaid)||(f==="fee-paid"&&s.feePaid)));
- let head="",body="";
- if(page==="attendance"){
-  head="<tr><th>STUDENT</th><th>GRADE</th><th>TODAY'S STATUS</th><th>MARK ATTENDANCE</th></tr>";
-  body=rows.map(s=>'<tr><td>'+personCell(s)+'</td><td>'+esc(s.grade)+'</td><td><span class="pill '+s.attendance+'">'+s.attendance[0].toUpperCase()+s.attendance.slice(1)+'</span></td><td><div class="row-actions">'+button("Present","present",s.id,"green")+button("Absent","absent",s.id)+button("Late","late",s.id)+'</div></td></tr>').join("");
- }else if(page==="fees"){
-  head="<tr><th>STUDENT</th><th>MONTHLY FEE</th><th>STATUS</th><th>ACTION</th></tr>";
-  body=rows.map(s=>'<tr><td>'+personCell(s)+'</td><td><b>'+money(s.fee)+'</b></td><td><span class="pill '+(s.feePaid?"paid":"pending")+'">'+(s.feePaid?"Paid":"Pending")+'</span></td><td><div class="row-actions">'+button(s.feePaid?"Undo payment":"Mark paid",s.feePaid?"unpay":"pay",s.id,s.feePaid?"":"green")+'</div></td></tr>').join("");
- }else if(page==="tests"){
-  head="<tr><th>STUDENT</th><th>LATEST TEST</th><th>SCORE</th><th>ACTION</th></tr>";
-  body=rows.map(s=>{let m=latest(s);return '<tr><td>'+personCell(s)+'</td><td>'+(m?esc(m.test):'<span class="sub">No test recorded</span>')+'</td><td><b>'+(m?m.score+"/"+m.max:"—")+'</b></td><td>'+button("Add score","score",s.id,"blue")+'</td></tr>'}).join("");
- }else if(page==="reports"){
-  head="<tr><th>STUDENT</th><th>ATTENDANCE</th><th>FEE STATUS</th><th>LATEST SCORE</th><th>ACTION</th></tr>";
-  body=rows.map(s=>{let m=latest(s);return '<tr><td>'+personCell(s)+'</td><td><span class="pill '+s.attendance+'">'+s.attendance+'</span></td><td><span class="pill '+(s.feePaid?"paid":"pending")+'">'+(s.feePaid?"Paid":"Pending")+'</span></td><td>'+(m?m.score+"/"+m.max:"—")+'</td><td>'+button("Generate","report",s.id,"blue")+'</td></tr>'}).join("");
- }else{
-  head="<tr><th>STUDENT</th><th>ATTENDANCE</th><th>MONTHLY FEE</th><th>FEE STATUS</th><th>LATEST SCORE</th><th>ACTION</th></tr>";
-  body=rows.map(s=>{let m=latest(s);return '<tr><td>'+personCell(s)+'</td><td><span class="pill '+s.attendance+'">'+s.attendance+'</span></td><td>'+money(s.fee)+'</td><td><span class="pill '+(s.feePaid?"paid":"pending")+'">'+(s.feePaid?"Paid":"Pending")+'</span></td><td>'+(m?m.score+"/"+m.max:"—")+'</td><td>'+button("Report","report",s.id,"blue")+'</td></tr>'}).join("");
- }
- $("tableHead").innerHTML=head;$("tableRows").innerHTML=body||'<tr><td colspan="6" class="empty">No students match this search.</td></tr>';bindActions();
-}
-function render(){renderStats();renderTable();renderActivity()}
-function setPage(p){page=p;document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===p));let titles={overview:["Good afternoon, teacher","A clear view of your students, attendance and fees.","Your students","Quick snapshot of each student's progress."],students:["Your students","Manage your class list and student details.","Student directory","Search and review enrolled students."],attendance:["Attendance tracker","Record daily attendance in a few taps.","Today's attendance","Mark each student present, absent or late."],fees:["Fee tracking","Keep monthly payments organised.","Monthly fee status","See pending fees and record payments."],tests:["Tests & marks","Track assessment results and learning progress.","Latest assessment results","Add a score to keep each student's record up to date."],reports:["Parent reports","Prepare clear progress updates for families.","Student progress reports","Generate a copyable summary for a parent or guardian."]};$("pageTitle").textContent=titles[p][0];$("pageSubtitle").textContent=titles[p][1];$("tableTitle").textContent=titles[p][2];$("tableDesc").textContent=titles[p][3];$("filter").value="all";$("search").value="";$("addBtn").textContent=p==="students"?"＋ Add student": "＋ Add student";renderTable()}
-function openModal(title,desc,fields,onSave){$("modalTitle").textContent=title;$("modalDesc").textContent=desc;$("modalFields").innerHTML=fields;$("modal").classList.add("show");$("modalForm").onsubmit=e=>{e.preventDefault();onSave(new FormData($("modalForm")));};}
-function closeModal(){$("modal").classList.remove("show");$("modalForm").onsubmit=null}
-function addStudent(){openModal("Add a student","Use fictional details while testing this demo.",'<div class="field"><label>STUDENT NAME</label><input name="name" required maxlength="60" placeholder="e.g. Riya Kapoor"></div><div class="field"><label>CLASS / GRADE</label><select name="grade"><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option></select></div><div class="field"><label>MONTHLY FEE (₹)</label><input name="fee" type="number" min="0" max="100000" required value="1500"></div>',fd=>{let name=String(fd.get("name")).trim(),fee=Number(fd.get("fee"));if(!name||!Number.isFinite(fee)||fee<0){toast("Enter a valid name and fee.");return}students.push({id:Date.now(),name,grade:fd.get("grade"),fee,feePaid:false,attendance:"pending",marks:[]});save();log("Student added",name+" · "+fd.get("grade"));closeModal();render();toast("Student added to this browser.");});}
-function addScore(id){let s=students.find(x=>x.id===id);if(!s)return;openModal("Record test score","Add an assessment result for "+s.name+".",'<div class="field"><label>TEST / SUBJECT</label><input name="test" required maxlength="60" placeholder="e.g. Maths Chapter Test"></div><div class="field"><label>MARKS OBTAINED</label><input name="score" type="number" min="0" required value="8"></div><div class="field"><label>MAXIMUM MARKS</label><input name="max" type="number" min="1" required value="10"></div>',fd=>{let score=Number(fd.get("score")),max=Number(fd.get("max")),test=String(fd.get("test")).trim();if(!test||max<=0||score<0||score>max){toast("Check the test name and marks.");return}s.marks.push({test,score,max});save();log("Test score recorded",s.name+" · "+test+" · "+score+"/"+max);closeModal();render();toast("Test score saved.");});}
-function makeReport(id){let s=students.find(x=>x.id===id);if(!s)return;let m=latest(s);let text="STUDENT PROGRESS UPDATE\nStudent: "+s.name+"\nClass: "+s.grade+"\nAttendance status today: "+s.attendance+"\nMonthly fee: "+(s.feePaid?"Paid":"Pending")+"\nLatest assessment: "+(m?m.test+" — "+m.score+"/"+m.max:"No assessment recorded")+"\n\nThis is a sample progress update generated by the ClassPulse demo. Please contact the teacher for any questions.";openModal("Parent report preview","Copy this draft and review it before sharing.",'<div class="field"><label>REPORT DRAFT</label><textarea id="reportText" readonly>'+esc(text)+'</textarea></div>',()=>{let t=$("reportText").value;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>toast("Report copied. Review before sharing.")).catch(()=>toast("Select and copy the report text."))}else toast("Select and copy the report text.");});$("saveBtn").textContent="Copy report";$("modalForm").onsubmit=e=>{e.preventDefault();let t=$("reportText").value;if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>toast("Report copied. Review before sharing.")).catch(()=>toast("Copy the report manually."));else toast("Copy the report manually.");};}
-function act(action,id){let s=students.find(x=>x.id===id);if(!s)return;if(["present","absent","late"].includes(action)){s.attendance=action;log("Attendance updated",s.name+" marked "+action+".");save();render();toast("Attendance saved.");}else if(action==="pay"||action==="unpay"){s.feePaid=action==="pay";log(s.feePaid?"Fee payment recorded":"Fee payment status changed",s.name+" · "+money(s.fee));save();render();toast(s.feePaid?"Fee marked paid.":"Payment marked pending.");}else if(action==="score")addScore(id);else if(action==="report")makeReport(id)}
-$("addBtn").onclick=addStudent;$("cancelBtn").onclick=closeModal;$("modal").onclick=e=>{if(e.target===$("modal"))closeModal()};$("search").oninput=renderTable;$("filter").onchange=renderTable;
-document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>setPage(b.dataset.page));
-$("attendanceQuick").onclick=()=>setPage("attendance");$("feeQuick").onclick=()=>{setPage("fees");let s=students.find(x=>!x.feePaid);if(s)act("pay",s.id);else toast("No pending demo fees.")};$("reportQuick").onclick=()=>{let s=students[0];if(s)makeReport(s.id)};
-$("exportBtn").onclick=()=>{let rows=[["Student","Class","Monthly fee","Fee status","Attendance today","Latest test","Score","Maximum"],...students.map(s=>{let m=latest(s);return[s.name,s.grade,s.fee,s.feePaid?"Paid":"Pending",s.attendance,m?m.test:"",m?m.score:"",m?m.max:""]})];let csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n");let url=URL.createObjectURL(new Blob([csv],{type:"text/csv"})),a=document.createElement("a");a.href=url;a.download="classpulse-demo-students.csv";a.click();URL.revokeObjectURL(url);toast("Demo CSV exported.");};
-render();
+const pages=["home","courses","classes","tests","schedule","profile"];
+const titles={home:["Welcome back, learner","Your next learning milestone is one lesson away."],courses:["Your courses","All your subjects, chapters and learning progress."],classes:["Live classes","See your upcoming teacher-led sessions."],tests:["Tests & practice","Build confidence with chapter-wise practice."],schedule:["Your schedule","Plan your learning week."],profile:["Your profile","Manage your student learning preferences."]};
+function toast(s){const el=document.getElementById("toast");el.textContent=s;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2300)}
+function go(p){pages.forEach(x=>document.getElementById("page-"+x).classList.toggle("active",x===p));document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===p));document.getElementById("greeting").textContent=titles[p][0];document.getElementById("subheading").textContent=titles[p][1];window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
+document.querySelectorAll("[data-goto]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.goto)));
+document.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>toast(b.dataset.open==="test"?"Practice engine is a planned integration.":"Lesson player will connect to the authorised video library.")));
+document.getElementById("continueBtn").addEventListener("click",()=>toast("Lesson player will connect to the authorised video library."));
+document.getElementById("notice").addEventListener("click",()=>toast("You're all caught up in this demo."));
+const courses=[["∑","Mathematics","Class 10 · Real Numbers",68,"8 of 12 lessons","math"],["⚗","Science","Class 10 · Chemical Reactions",42,"5 of 12 lessons","science"],["A","English","Class 10 · First Flight",25,"3 of 12 lessons","english"]];
+function renderCourses(q=""){document.getElementById("courseList").innerHTML=courses.filter(c=>c[1].toLowerCase().includes(q.toLowerCase())).map(c=>'<article class="course"><div class="course-top"><div class="subject-icon '+c[5]+'">'+c[0]+'</div><span class="badge">In progress</span></div><h3>'+c[1]+'</h3><p>'+c[2]+'</p><div class="progress-line"><span style="width:'+c[3]+'%"></span></div><div class="course-foot"><span>'+c[3]+'% complete</span><span>'+c[4]+'</span></div></article>').join("")||'<div class="empty-note">No matching courses.</div>'}
+renderCourses();document.getElementById("courseSearch").addEventListener("input",e=>renderCourses(e.target.value));
 </script>
 </body></html>
